@@ -58,8 +58,14 @@ export default function ProcessSection() {
                     alt={step.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src.endsWith(".webp")) {
+                        target.src = target.src.replace(".webp", ".jpg");
+                      }
+                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
                   
                   {/* Step Badge */}
                   <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest-green/90 backdrop-blur-md text-white text-[11px] font-bold shadow-sm">

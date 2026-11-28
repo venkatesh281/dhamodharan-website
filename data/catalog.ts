@@ -63,9 +63,8 @@ export const flagship: FlagshipProduct = {
   packSizes: [
     "500 ml Bottle",
     "1 Litre Bottle",
-    "2 Litre Can",
-    "5 Litre Can",
-    "15 Litre Bulk Tin",
+    "2 Litre Bottle",
+    "5L / 15L Bulk Tin",
   ],
   storySections: [
     {
@@ -102,11 +101,10 @@ export const products: Product[] = [
     variants: [
       "500 ml Bottle",
       "1 Litre Bottle",
-      "2 Litre Can",
-      "5 Litre Can",
-      "15 Litre Bulk Tin",
+      "2 Litre Bottle",
+      "5L / 15L Bulk Tin",
     ],
-    image: "/images/sections/oil-lineup-studio.jpg",
+    image: "/images/sections/oil-lineup-studio.webp",
     badge: "Flagship Pure Oil",
   },
   {
@@ -122,7 +120,7 @@ export const products: Product[] = [
       "Temple Pooja Lots (100+)",
       "Wholesale Catering Sacks",
     ],
-    image: "/images/sections/coconuts.jpg",
+    image: "/images/sections/coconuts.webp",
     badge: "Daily Harvest",
   },
   {
@@ -138,7 +136,7 @@ export const products: Product[] = [
       "Wedding & Hotel Bundles (500+)",
       "Daily Catering Supply",
     ],
-    image: "/images/sections/banana-leaves.jpg",
+    image: "/images/sections/banana-leaves.webp",
     badge: "Fresh Cut Daily",
   },
   {
@@ -156,7 +154,7 @@ export const products: Product[] = [
       "Red Banana (செவ்வாழை)",
       "Fresh Vazhaipoo (வாழைப்பூ)",
     ],
-    image: "/images/sections/bananas-flower.jpg",
+    image: "/images/sections/bananas-flower.webp",
     badge: "Naturally Ripened",
   },
   {
@@ -172,7 +170,7 @@ export const products: Product[] = [
       "Tissue Culture Saplings",
       "High-Yield Sucker Saplings",
     ],
-    image: "/images/sections/banana-trees.jpg",
+    image: "/images/sections/banana-trees.webp",
     badge: "Festive & Farm",
   },
   {
@@ -188,7 +186,7 @@ export const products: Product[] = [
       "Wholesale Catering Sacks",
       "Temple Ritual Supply",
     ],
-    image: "/images/sections/poosani-lemon.jpg",
+    image: "/images/sections/poosani-lemon.webp",
     badge: "Farm Fresh",
   },
 ];
@@ -200,7 +198,7 @@ export const processSteps: ProcessStep[] = [
     subtitle: "Selective Hand-Harvesting",
     description:
       "Mature coconuts are hand-harvested from our groves and dehusked to select dense, nutrient-rich copra for pressing.",
-    image: "/images/sections/grove.jpg",
+    image: "/images/sections/grove.webp",
   },
   {
     step: 2,
@@ -208,7 +206,7 @@ export const processSteps: ProcessStep[] = [
     subtitle: "100% Dust-Free & Hygienic",
     description:
       "Copra is dried naturally in high-efficiency enclosed solar greenhouse dryers, protecting it completely from moisture, dust, and contaminants.",
-    image: "/images/sections/solar-dryer.jpg",
+    image: "/images/sections/solar-dryer.webp",
   },
   {
     step: 3,
@@ -216,7 +214,7 @@ export const processSteps: ProcessStep[] = [
     subtitle: "Food-Grade Stainless Steel Rotary Mara Chekku",
     description:
       "Cold-pressed at gentle low RPM in wood-lined churns to extract virgin coconut oil with zero heat generation, preserving natural vitamins and sweet aroma.",
-    image: "/images/sections/modern-chekku.jpg",
+    image: "/images/sections/modern-chekku.webp",
   },
   {
     step: 4,
@@ -224,7 +222,7 @@ export const processSteps: ProcessStep[] = [
     subtitle: "Zero Heating & Chemical Bleaching",
     description:
       "Golden raw oil is rested in food-grade settling tanks under natural sunlight, then bottled and sealed for direct farm dispatch.",
-    image: "/images/sections/pure-pouring.jpg",
+    image: "/images/sections/pure-pouring.webp",
   },
 ];
 

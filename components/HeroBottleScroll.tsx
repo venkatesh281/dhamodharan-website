@@ -309,7 +309,7 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
   }, [frameIndex, drawFrame]);
 
   return (
-    <div ref={containerRef} className="h-[300vh] relative bg-[#F5F2EB]">
+    <div ref={containerRef} className="h-[280vh] relative bg-[#F5F2EB]">
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#F5F2EB]">
         {/* Full-bleed High-DPI HTML5 Canvas for cinematic sequence */}
         <canvas

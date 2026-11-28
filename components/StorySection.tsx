@@ -106,16 +106,22 @@ export default function StorySection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-5 relative"
+            className="lg:col-span-5 relative pb-8 sm:pb-10"
           >
             <div className="grid grid-cols-2 gap-4">
               {/* Card 1: Top Wide Card (Grove) */}
               <div className="col-span-2 relative h-56 sm:h-64 rounded-2xl overflow-hidden shadow-md group border border-leaf-green/10 bg-white">
                 <img
-                  src="/images/sections/grove.jpg"
-                  alt="Dhamodharan generational coconut & banana groves"
+                  src="/images/sections/grove.webp"
+                  alt="Dhamodharan generational coconut & banana palm groves"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src.endsWith(".webp")) {
+                      target.src = target.src.replace(".webp", ".jpg");
+                    }
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
@@ -131,47 +137,59 @@ export default function StorySection() {
                 </div>
               </div>
 
-              {/* Card 2: Bottom-Left Card (Traditional Mara Chekku) */}
+              {/* Card 2: Bottom-Left Card (Solar Tunnel Drying) */}
               <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-leaf-green/10 bg-white">
                 <img
-                  src="/images/sections/mara-chekku.jpg"
-                  alt="Traditional Mara Chekku wood press"
+                  src="/images/sections/solar-dryer.webp"
+                  alt="Enclosed solar tunnel copra drying"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src.endsWith(".webp")) {
+                      target.src = target.src.replace(".webp", ".jpg");
+                    }
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <span className="text-[10px] font-bold tracking-wider uppercase text-golden-oil/90 block">
-                    Heritage Extraction
+                    Solar Greenhouse
                   </span>
                   <span className="text-xs font-semibold leading-tight block">
-                    Traditional Vaagai Chekku
+                    Dust-Free Copra Drying
                   </span>
                 </div>
               </div>
 
-              {/* Card 3: Bottom-Right Card (Sun-Drying Copra) */}
+              {/* Card 3: Bottom-Right Card (Modern Rotary Mara Chekku) */}
               <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-leaf-green/10 bg-white">
                 <img
-                  src="/images/sections/sun-drying.jpg"
-                  alt="Hygienic sun drying copra"
+                  src="/images/sections/modern-chekku.webp"
+                  alt="Rotary Mara Chekku cold pressing"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src.endsWith(".webp")) {
+                      target.src = target.src.replace(".webp", ".jpg");
+                    }
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <span className="text-[10px] font-bold tracking-wider uppercase text-golden-oil/90 block">
-                    Sun & Solar Drying
+                    Rotary Mara Chekku
                   </span>
                   <span className="text-xs font-semibold leading-tight block">
-                    Pristine Clean Copra
+                    Cold-Pressed &lt;40°C
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Floating Deep Forest-Green Badge Card */}
-            <div className="absolute -bottom-6 -right-2 sm:-right-4 bg-[#1B4332] text-white p-4 sm:p-5 rounded-2xl shadow-xl border border-golden-oil/30 max-w-[220px] sm:max-w-[250px] z-20">
+            <div className="absolute -bottom-3 sm:-bottom-4 -right-2 sm:-right-4 bg-[#1B4332] text-white p-4 sm:p-5 rounded-2xl shadow-xl border border-golden-oil/30 max-w-[220px] sm:max-w-[250px] z-20">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-full bg-golden-oil/20 flex items-center justify-center flex-shrink-0 text-golden-oil">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">

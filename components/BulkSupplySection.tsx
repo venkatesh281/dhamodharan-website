@@ -75,10 +75,16 @@ export default function BulkSupplySection({ onEnquiryOpen }: BulkSupplyProps) {
             <div className="relative rounded-2xl overflow-hidden shadow-lg border border-leaf-green/15 group mb-8 bg-[#FAF8F3]">
               <div className="aspect-[16/10] overflow-hidden">
                 <img
-                  src="/images/sections/oil-display-rack.jpg"
+                  src="/images/sections/oil-display-rack.webp"
                   alt="Dhamodharan Mara Chekku oil retail display and bulk dispatch rack"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src.endsWith(".webp")) {
+                      target.src = target.src.replace(".webp", ".jpg");
+                    }
+                  }}
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

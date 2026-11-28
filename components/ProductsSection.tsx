@@ -103,6 +103,12 @@ function TiltProductCard({
               alt={product.name}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (target.src.endsWith(".webp")) {
+                  target.src = target.src.replace(".webp", ".jpg");
+                }
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
 
