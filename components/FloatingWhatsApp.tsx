@@ -1,10 +1,10 @@
 "use client";
 
-import { WHATSAPP_NUMBER } from "@/data/catalog";
+import { WHATSAPP_NUMBER, CONTACT_PERSON } from "@/data/catalog";
 
 export default function FloatingWhatsApp() {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi! I'd like to enquire about Dhamodharan Farm products."
+    `Hi ${CONTACT_PERSON}! I'd like to enquire about Dhamodharan Farm products and Mara Chekku pure oils.`
   )}`;
 
   return (
@@ -33,8 +33,8 @@ export default function FloatingWhatsApp() {
         </div>
 
         {/* Tooltip */}
-        <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-white rounded-lg shadow-lg text-xs font-medium text-forest-green whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-          Chat with us
+        <div className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-white rounded-lg shadow-lg text-xs font-semibold text-forest-green whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-emerald-950/10">
+          WhatsApp {CONTACT_PERSON}
         </div>
       </div>
     </a>

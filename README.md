@@ -157,10 +157,12 @@ Because this project uses Next.js static export (`output: 'export'`), it can be 
 
 ## 📞 Farm Contact & Orders
 
-- **Farm**: Dhamodharan Farms & Mara Chekku Mills
-- **Location**: Tamil Nadu, India
-- **Hours**: Monday – Saturday: 7:00 AM – 7:00 PM
-- **Direct WhatsApp / Call**: [+91 98765 43210](https://wa.me/919876543210)
+- **Contact Person**: T. Bala Murali
+- **WhatsApp Orders**: [+91 96290 30400](https://wa.me/919629030400)
+- **Direct Phone (Call Only - Not on WhatsApp)**: [+91 93454 85194](tel:+919345485194)
+- **Email**: [tbalamurali07@gmail.com](mailto:tbalamurali07@gmail.com)
+- **Address**: 4/323 A, Gandhiji Main Rd, Aathuppalam, Chinnakadai, Gandhiji Street, Paramakudi, Tamil Nadu 623707
+- **Operating Hours**: Monday – Saturday: 7:00 AM – 7:00 PM (Wholesale & Retail farm gate pickups)
 
 ---
 

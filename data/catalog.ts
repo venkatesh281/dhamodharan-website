@@ -38,13 +38,22 @@ export interface ProcessStep {
   step: number;
   title: string;
   subtitle: string;
+  tamilSubtitle?: string;
+  takeawayTag?: string;
   description: string;
   image: string;
 }
 
-// ─── Data ────────────────────────────────────────────────────────
+// ─── Brand & Contact Data ─────────────────────────────────────────
 
-export const WHATSAPP_NUMBER = "919876543210"; // Replace with your real phone number
+export const CONTACT_PERSON = "T. Bala Murali";
+export const WHATSAPP_NUMBER = "919629030400";
+export const WHATSAPP_NUMBER_DISPLAY = "+91 96290 30400";
+export const SECONDARY_PHONE = "9345485194";
+export const SECONDARY_PHONE_DISPLAY = "+91 93454 85194";
+export const EMAIL_ADDRESS = "tbalamurali07@gmail.com";
+export const FARM_ADDRESS =
+  "4/323 A, Gandhiji Main Rd, Aathuppalam, Chinnakadai, Gandhiji Street, Paramakudi, Tamil Nadu 623707";
 
 export const flagship: FlagshipProduct = {
   id: "mara-chekku-coconut-oil",
@@ -196,6 +205,8 @@ export const processSteps: ProcessStep[] = [
     step: 1,
     title: "Farm Harvesting & Selective Copra Grading",
     subtitle: "Selective Hand-Harvesting",
+    tamilSubtitle: "தரமான தேங்காய் தேர்வு",
+    takeawayTag: "Selective Copra Grading",
     description:
       "Mature coconuts are hand-harvested from our groves and dehusked to select dense, nutrient-rich copra for pressing.",
     image: "/images/sections/grove.webp",
@@ -204,6 +215,8 @@ export const processSteps: ProcessStep[] = [
     step: 2,
     title: "Enclosed Solar Tunnel Drying",
     subtitle: "100% Dust-Free & Hygienic",
+    tamilSubtitle: "தூய்மையான சூரிய உலர்த்தல்",
+    takeawayTag: "Dust-Free Solar Tunnel",
     description:
       "Copra is dried naturally in high-efficiency enclosed solar greenhouse dryers, protecting it completely from moisture, dust, and contaminants.",
     image: "/images/sections/solar-dryer.webp",
@@ -212,6 +225,8 @@ export const processSteps: ProcessStep[] = [
     step: 3,
     title: "Rotary Mara Chekku Pressing",
     subtitle: "Food-Grade Stainless Steel Rotary Mara Chekku",
+    tamilSubtitle: "வாகை மரச்செக்கு பிழிதல்",
+    takeawayTag: "Slow Wood-Pressed <40°C",
     description:
       "Cold-pressed at gentle low RPM in wood-lined churns to extract virgin coconut oil with zero heat generation, preserving natural vitamins and sweet aroma.",
     image: "/images/sections/modern-chekku.webp",
@@ -220,6 +235,8 @@ export const processSteps: ProcessStep[] = [
     step: 4,
     title: "Natural Sedimentation & Hygienic Bottling",
     subtitle: "Zero Heating & Chemical Bleaching",
+    tamilSubtitle: "இயற்கை படிவு முறை & பாட்டிலிங்",
+    takeawayTag: "Zero Chemical Bleaching",
     description:
       "Golden raw oil is rested in food-grade settling tanks under natural sunlight, then bottled and sealed for direct farm dispatch.",
     image: "/images/sections/pure-pouring.webp",
