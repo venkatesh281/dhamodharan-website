@@ -96,7 +96,7 @@ export default function Footer() {
             <div className="space-y-2.5 text-xs sm:text-sm text-white/70">
               {/* Contact Person */}
               <div className="text-white font-bold text-sm">
-                {CONTACT_PERSON}
+                {CONTACT_PERSON} <span className="text-xs text-golden-oil font-normal font-tamil">(உரிமையாளர் / Owner)</span>
               </div>
 
               {/* WhatsApp */}
@@ -163,7 +163,7 @@ export default function Footer() {
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                 </svg>
                 <span className="leading-snug text-white/60 text-xs">
-                  {FARM_ADDRESS}
+                  <span className="text-golden-oil font-semibold">Shop Address:</span> {FARM_ADDRESS}
                 </span>
               </div>
             </div>
@@ -173,10 +173,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/40">
-            © {year} Dhamodharan Farms. All rights reserved. Managed by {CONTACT_PERSON}.
+            © {year} Dhamodharan Farms. All rights reserved. Owner: {CONTACT_PERSON}.
           </p>
           <p className="text-xs text-white/30">
-            Pure Mara Chekku Oils & Farm Produce from Paramakudi, Tamil Nadu.
+            Pure Mara Chekku Oils & Farm Produce • Shop & Dispatch: Paramakudi, Tamil Nadu.
           </p>
         </div>
       </div>

@@ -155,14 +155,14 @@ Because this project uses Next.js static export (`output: 'export'`), it can be 
 
 ---
 
-## 📞 Farm Contact & Orders
+## 📞 Contact & Shop Details
 
-- **Contact Person**: T. Bala Murali
+- **Owner**: T. Bala Murali (உரிமையாளர்)
 - **WhatsApp Orders**: [+91 96290 30400](https://wa.me/919629030400)
 - **Direct Phone (Call Only - Not on WhatsApp)**: [+91 93454 85194](tel:+919345485194)
 - **Email**: [tbalamurali07@gmail.com](mailto:tbalamurali07@gmail.com)
-- **Address**: 4/323 A, Gandhiji Main Rd, Aathuppalam, Chinnakadai, Gandhiji Street, Paramakudi, Tamil Nadu 623707
-- **Operating Hours**: Monday – Saturday: 7:00 AM – 7:00 PM (Wholesale & Retail farm gate pickups)
+- **Shop Address**: 4/323 A, Gandhiji Main Rd, Aathuppalam, Chinnakadai, Gandhiji Street, Paramakudi, Tamil Nadu 623707
+- **Shop Timings**: Monday – Saturday: 7:00 AM – 7:00 PM (Wholesale & Retail welcome)
 
 ---
 

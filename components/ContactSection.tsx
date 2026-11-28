@@ -50,7 +50,7 @@ export default function ContactSection() {
             Direct From <span className="text-leaf-green">Our Farm</span>
           </h2>
           <p className="mt-4 text-base text-forest-green/70 leading-relaxed max-w-xl mx-auto">
-            Connect directly with our farm coordinator for retail supply, catering orders, and wholesale Mara Chekku tin dispatches.
+            Connect directly with owner T. Bala Murali for retail supply, catering orders, and wholesale Mara Chekku tin dispatches.
           </p>
         </motion.div>
 
@@ -73,7 +73,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <div className="text-[11px] font-bold text-golden-oil uppercase tracking-wider">
-                    Farm & Dispatch Coordinator
+                    Owner / உரிமையாளர்
                   </div>
                   <h3 className="text-xl font-extrabold text-forest-green">
                     {CONTACT_PERSON}
@@ -129,7 +129,7 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Card 2: Farm & Mill Location — Paramakudi */}
+            {/* Card 2: Shop Location — Paramakudi */}
             <div className="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-emerald-950/8">
                 <div className="w-12 h-12 rounded-xl bg-golden-oil/15 flex items-center justify-center text-golden-oil flex-shrink-0">
@@ -139,10 +139,10 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <div className="text-[11px] font-bold text-golden-oil uppercase tracking-wider">
-                    Production & Dispatch Center
+                    Shop & Retail Outlet • விற்பனையகம்
                   </div>
                   <h3 className="text-xl font-extrabold text-forest-green">
-                    Farm & Mill Location — Paramakudi
+                    Shop Location — Paramakudi
                   </h3>
                 </div>
               </div>
@@ -156,7 +156,7 @@ export default function ContactSection() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-forest-green">Postal & Dispatch Address</div>
+                    <div className="text-xs font-bold text-forest-green">Shop Address</div>
                     <p className="text-xs sm:text-sm text-forest-green/75 leading-relaxed mt-0.5">
                       {FARM_ADDRESS}
                     </p>
@@ -189,9 +189,9 @@ export default function ContactSection() {
                     </svg>
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-forest-green">Mill Timings: </span>
+                    <span className="text-xs font-bold text-forest-green">Shop Timings: </span>
                     <span className="text-xs text-forest-green/75">
-                      Monday – Saturday, 7:00 AM – 7:00 PM (Wholesale pickups welcome)
+                      Monday – Saturday, 7:00 AM – 7:00 PM (Wholesale & Retail welcome)
                     </span>
                   </div>
                 </div>
