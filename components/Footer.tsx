@@ -14,8 +14,23 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#143326] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="relative bg-[#0F291E] text-white overflow-hidden">
+      {/* ─── Seamless Soft Blend from Contact Section (#FAF8F3) ─── */}
+      <div className="absolute top-0 inset-x-0 h-12 sm:h-16 bg-gradient-to-b from-[#FAF8F3] to-transparent pointer-events-none z-10" />
+
+      {/* ─── Farmland Landscape Background (/images/sections/footer.webp) ─── */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img
+          src="/images/sections/footer.webp"
+          alt="Dhamodharan Farmland Landscape"
+          className="w-full h-full object-cover object-top select-none"
+        />
+        {/* Subtle Atmospheric Gradient for Perfect Text Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0F291E]/60 via-40% to-[#0F291E]/90 to-85%" />
+      </div>
+
+      {/* ─── 4 Columns & Copyright Bar ─── */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-44 md:pt-52 lg:pt-64 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1: Brand & Heritage */}
           <div className="space-y-4">
