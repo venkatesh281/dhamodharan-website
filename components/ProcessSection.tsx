@@ -3,56 +3,22 @@
 import { motion } from "framer-motion";
 import { processSteps } from "@/data/catalog";
 
-function StepIcon({ icon }: { icon: string }) {
-  const icons: Record<string, React.ReactNode> = {
-    sun: (
-      <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
-        <circle cx="14" cy="14" r="5" fill="#D4A017" />
-        <g stroke="#D4A017" strokeWidth="2" strokeLinecap="round">
-          <line x1="14" y1="2" x2="14" y2="5" />
-          <line x1="14" y1="23" x2="14" y2="26" />
-          <line x1="2" y1="14" x2="5" y2="14" />
-          <line x1="23" y1="14" x2="26" y2="14" />
-          <line x1="5.4" y1="5.4" x2="7.5" y2="7.5" />
-          <line x1="20.5" y1="20.5" x2="22.6" y2="22.6" />
-          <line x1="5.4" y1="22.6" x2="7.5" y2="20.5" />
-          <line x1="20.5" y1="7.5" x2="22.6" y2="5.4" />
-        </g>
-      </svg>
-    ),
-    press: (
-      <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
-        <rect x="8" y="6" width="12" height="16" rx="2" stroke="#1B4332" strokeWidth="2" fill="none" />
-        <path d="M14 2V6" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" />
-        <path d="M11 11H17" stroke="#D4A017" strokeWidth="2" strokeLinecap="round" />
-        <path d="M11 15H17" stroke="#D4A017" strokeWidth="2" strokeLinecap="round" />
-        <path d="M12 22H16" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
-    filter: (
-      <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
-        <path d="M4 6H24L18 14V22L10 26V14L4 6Z" stroke="#2D6A4F" strokeWidth="2" fill="none" strokeLinejoin="round" />
-        <circle cx="20" cy="8" r="3" fill="#D4A017" />
-      </svg>
-    ),
-    bottle: (
-      <svg className="w-7 h-7" viewBox="0 0 28 28" fill="none">
-        <path d="M11 4H17V8L19 10V24C19 25.1 18.1 26 17 26H11C9.9 26 9 25.1 9 24V10L11 8V4Z" stroke="#1B4332" strokeWidth="2" fill="none" />
-        <rect x="11" y="4" width="6" height="2" fill="#1B4332" rx="1" />
-        <path d="M12 14H16" stroke="#D4A017" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M12 17H16" stroke="#D4A017" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-  };
-
-  return <>{icons[icon] || icons.sun}</>;
-}
-
 export default function ProcessSection() {
+  const stepHighlights = [
+    "Selective Copra Grading",
+    "Dust-Free Solar Tunnel",
+    "Slow Wood-Pressed <40°C",
+    "Zero Chemical Bleaching",
+  ];
+
   return (
-    <section id="process" className="py-24 md:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
+    <section id="process" className="py-24 md:py-32 bg-[#FFFFFF] relative overflow-hidden">
+      {/* Background accents */}
+      <div className="absolute top-1/2 left-0 w-72 h-72 bg-leaf-green/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
+      <div className="absolute top-1/2 right-0 w-72 h-72 bg-golden-oil/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -60,21 +26,20 @@ export default function ProcessSection() {
           transition={{ duration: 0.7 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="inline-block text-xs font-bold text-golden-oil uppercase tracking-widest mb-4">
-            The Mara Chekku Process
+          <span className="inline-block text-xs font-bold text-golden-oil uppercase tracking-widest mb-3">
+            The Mara Chekku Process • பாரம்பரிய செய்முறை
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-forest-green leading-tight">
-            From Coconut to
-            <br />
+            From Coconut to{" "}
             <span className="text-leaf-green">Liquid Gold</span>
           </h2>
-          <p className="mt-5 text-base text-forest-green/60 leading-relaxed">
-            Our traditional 4-step process ensures every drop retains its full
-            nutritional profile, natural aroma, and authentic taste.
+          <p className="mt-4 text-base text-forest-green/65 leading-relaxed max-w-2xl mx-auto">
+            Our traditional 4-step cold-pressed journey preserves every delicate
+            nutrient, natural antioxidant, and the unforgettable aroma of fresh Tamil Nadu coconuts.
           </p>
         </motion.div>
 
-        {/* Timeline grid */}
+        {/* 4-Step Process Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {processSteps.map((step, i) => (
             <motion.div
@@ -83,31 +48,52 @@ export default function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="relative"
+              className="relative flex"
             >
-              <div className="bg-pure-ivory rounded-2xl p-7 h-full border border-leaf-green/8 hover:border-leaf-green/20 transition-colors group">
-                {/* Step number */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-fresh-sage group-hover:bg-forest-green/10 flex items-center justify-center transition-colors">
-                    <StepIcon icon={step.icon} />
+              <div className="bg-[#FAF8F3] rounded-2xl p-4 sm:p-5 w-full flex flex-col border border-leaf-green/10 hover:border-golden-oil/40 hover:shadow-xl transition-all duration-300 group">
+                {/* Photographic Header */}
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-white/50 shadow-inner">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  
+                  {/* Step Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest-green/90 backdrop-blur-md text-white text-[11px] font-bold shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-golden-oil animate-pulse" />
+                    <span>STEP 0{step.step}</span>
                   </div>
-                  <span className="text-xs font-bold text-golden-oil uppercase tracking-widest">
-                    Step {String(step.step).padStart(2, "0")}
-                  </span>
+
+                  {/* Highlight pill inside image */}
+                  <div className="absolute bottom-2.5 left-3 right-3 text-white text-[11px] font-medium drop-shadow-sm truncate">
+                    {stepHighlights[i]}
+                  </div>
                 </div>
 
-                <h3 className="text-base font-bold text-forest-green mb-2 leading-snug">
+                {/* Subtitle */}
+                <div className="text-[11px] font-bold text-golden-oil uppercase tracking-wider mb-1">
+                  {step.subtitle}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-base font-bold text-forest-green mb-2.5 leading-snug group-hover:text-leaf-green transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-sm text-forest-green/55 leading-relaxed">
+
+                {/* Description */}
+                <p className="text-xs sm:text-[13px] text-forest-green/70 leading-relaxed flex-grow">
                   {step.description}
                 </p>
-              </div>
 
-              {/* Connector line (hidden on last item and mobile) */}
-              {i < processSteps.length - 1 && (
-                <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-leaf-green/20" />
-              )}
+                {/* Bottom subtle indicator */}
+                <div className="mt-4 pt-3 border-t border-leaf-green/10 flex items-center justify-between text-[11px] text-forest-green/50">
+                  <span className="font-semibold text-leaf-green">100% Traditional</span>
+                  <span>Pure & Raw</span>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

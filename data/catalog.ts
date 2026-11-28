@@ -18,7 +18,10 @@ export interface FlagshipProduct {
   storySections: StorySection[];
 }
 
-export type ProductCategory = "mara-chekku-oils" | "farm-produce";
+export type ProductCategory =
+  | "mara-chekku-oils"
+  | "coconuts-produce"
+  | "banana-festive-trees";
 
 export interface Product {
   id: string;
@@ -27,20 +30,21 @@ export interface Product {
   category: ProductCategory;
   description: string;
   variants: string[];
-  icon: string;
+  image: string;
   badge?: string;
 }
 
 export interface ProcessStep {
   step: number;
   title: string;
+  subtitle: string;
   description: string;
-  icon: string;
+  image: string;
 }
 
 // ─── Data ────────────────────────────────────────────────────────
 
-export const WHATSAPP_NUMBER = "919876543210"; // Replace with your real number
+export const WHATSAPP_NUMBER = "919876543210"; // Replace with your real phone number
 
 export const flagship: FlagshipProduct = {
   id: "mara-chekku-coconut-oil",
@@ -59,6 +63,7 @@ export const flagship: FlagshipProduct = {
   packSizes: [
     "500 ml Bottle",
     "1 Litre Bottle",
+    "2 Litre Can",
     "5 Litre Can",
     "15 Litre Bulk Tin",
   ],
@@ -90,95 +95,144 @@ export const products: Product[] = [
   {
     id: "mara-chekku-coconut-oil",
     name: "Pure Mara Chekku Coconut Oil",
-    tamilName: "மரச்செக்கு தேங்காய் எண்ணெய்",
+    tamilName: "தாமோதரன் மரச்செக்கு தேங்காய் எண்ணெய்",
     category: "mara-chekku-oils",
     description:
-      "100% wood-pressed virgin coconut oil from our farm copra. Rich in lauric acid with natural coconut aroma.",
-    variants: ["500 ml Bottle", "1 Litre Bottle", "5 Litre Can", "15 Litre Bulk Tin"],
-    icon: "oil",
-    badge: "Flagship",
+      "Wood-pressed virgin coconut oil extracted from sun-dried copra in rotary Mara Chekku. Rich in lauric acid with authentic aroma for kitchen, hair & holistic wellness.",
+    variants: [
+      "500 ml Bottle",
+      "1 Litre Bottle",
+      "2 Litre Can",
+      "5 Litre Can",
+      "15 Litre Bulk Tin",
+    ],
+    image: "/images/sections/oil-lineup-studio.jpg",
+    badge: "Flagship Pure Oil",
   },
   {
     id: "fresh-coconuts",
-    name: "Fresh Mature & Tender Coconuts",
+    name: "Fresh Coconuts & Tender Coconuts",
     tamilName: "தேங்காய் & இளநீர்",
-    category: "farm-produce",
+    category: "coconuts-produce",
     description:
-      "Sourced daily for homes, temples & retail. Grade-A mature coconuts and sweet tender coconuts.",
-    variants: ["Daily Supply", "Bulk (100+)", "Temple & Event Orders"],
-    icon: "coconut",
+      "Grade-A mature coconuts harvested daily from our groves for home kitchens, temples, wedding poojas, and sweet hydrating tender green coconuts.",
+    variants: [
+      "Mature Farm Coconuts",
+      "Sweet Green Tender Coconuts",
+      "Temple Pooja Lots (100+)",
+      "Wholesale Catering Sacks",
+    ],
+    image: "/images/sections/coconuts.jpg",
+    badge: "Daily Harvest",
   },
   {
     id: "banana-leaves",
-    name: "Fresh Banana Leaves",
-    tamilName: "வாழை இலை",
-    category: "farm-produce",
+    name: "Banana Leaf Bundles",
+    tamilName: "வாழை இலை கட்டு",
+    category: "coconuts-produce",
     description:
-      "Full-size dining leaves for weddings, caterers, hotels & festivals. Freshly cut and hygienically packed.",
-    variants: ["Standard Dining Size", "Wedding Bulk (500+)", "Hotel Weekly Supply"],
-    icon: "leaf",
+      "Crisp, tender whole dining banana leaves cut fresh each morning for authentic traditional feasts, caterers, hotels, and festivals.",
+    variants: [
+      "Full Dining Leaves",
+      "Tiffin Leaves",
+      "Wedding & Hotel Bundles (500+)",
+      "Daily Catering Supply",
+    ],
+    image: "/images/sections/banana-leaves.jpg",
+    badge: "Fresh Cut Daily",
   },
   {
     id: "farm-bananas",
-    name: "Farm-Fresh Bananas",
-    tamilName: "வாழைப்பழம்",
-    category: "farm-produce",
+    name: "All Varieties of Bananas & Banana Flower",
+    tamilName: "வாழைப்பழம் & வாழைப்பூ",
+    category: "coconuts-produce",
     description:
-      "Premium varieties ripened naturally on our farms. Available in Nendran, Poovan, Rasthali & Yelakki.",
-    variants: ["Nendran", "Poovan", "Rasthali", "Yelakki"],
-    icon: "banana",
+      "Naturally tree-ripened pesticide-free farm bananas along with fiber-rich fresh banana blossom (vazhaipoo) for traditional South Indian culinary cooking.",
+    variants: [
+      "Nendran",
+      "Poovan",
+      "Rasthali",
+      "Yelakki",
+      "Red Banana (செவ்வாழை)",
+      "Fresh Vazhaipoo (வாழைப்பூ)",
+    ],
+    image: "/images/sections/bananas-flower.jpg",
+    badge: "Naturally Ripened",
   },
   {
-    id: "banana-saplings",
-    name: "Banana Trees & Healthy Saplings",
-    tamilName: "வாழை கன்றுகள்",
-    category: "farm-produce",
+    id: "banana-trees",
+    name: "Adult Banana Trees & Festive Saplings",
+    tamilName: "வாழை மரம் & கன்றுகள்",
+    category: "banana-festive-trees",
     description:
-      "Disease-free tissue culture & sucker saplings for cultivation. All major varieties available.",
+      "Full-height bearing banana trees with fruit bunches for auspicious wedding and festival archways, plus disease-resistant cultivation saplings.",
     variants: [
+      "Full Festive Trees (Weddings & Temples)",
+      "Housewarming Arch Pairs",
       "Tissue Culture Saplings",
-      "Sucker Saplings",
-      "Bulk (100+ saplings)",
+      "High-Yield Sucker Saplings",
     ],
-    icon: "sapling",
+    image: "/images/sections/banana-trees.jpg",
+    badge: "Festive & Farm",
+  },
+  {
+    id: "poosani-lemon",
+    name: "White Pumpkin (Vella Poosani) & Fresh Lemons",
+    tamilName: "வெள்ளை பூசணிக்காய் & எலுமிச்சை",
+    category: "coconuts-produce",
+    description:
+      "Farm-grown giant white ash gourds (vella poosani) for cooling juices, temple rituals & sambar, alongside juicy farm-fresh yellow lemons.",
+    variants: [
+      "Farm-Fresh Vella Poosani (Ash Gourd)",
+      "Juicy Yellow Lemons",
+      "Wholesale Catering Sacks",
+      "Temple Ritual Supply",
+    ],
+    image: "/images/sections/poosani-lemon.jpg",
+    badge: "Farm Fresh",
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     step: 1,
-    title: "Farm Harvesting & Copra Sun-Drying",
+    title: "Farm Harvesting & Selective Copra Grading",
+    subtitle: "Selective Hand-Harvesting",
     description:
-      "Mature coconuts are hand-harvested from our groves and the copra is sun-dried naturally for 3-5 days to develop rich flavour and aroma.",
-    icon: "sun",
+      "Mature coconuts are hand-harvested from our groves and dehusked to select dense, nutrient-rich copra for pressing.",
+    image: "/images/sections/grove.jpg",
   },
   {
     step: 2,
-    title: "Traditional Wooden Churn Pressing",
+    title: "Enclosed Solar Tunnel Drying",
+    subtitle: "100% Dust-Free & Hygienic",
     description:
-      "Dried copra is cold-pressed in our traditional wooden bull-driven Mara Chekku at low RPM, preserving all natural nutrients.",
-    icon: "press",
+      "Copra is dried naturally in high-efficiency enclosed solar greenhouse dryers, protecting it completely from moisture, dust, and contaminants.",
+    image: "/images/sections/solar-dryer.jpg",
   },
   {
     step: 3,
-    title: "Natural Sunlight Sedimentation",
+    title: "Rotary Mara Chekku Pressing",
+    subtitle: "Food-Grade Stainless Steel Rotary Mara Chekku",
     description:
-      "The freshly pressed oil is allowed to settle naturally under sunlight — zero heating, zero chemical refining, zero bleaching.",
-    icon: "filter",
+      "Cold-pressed at gentle low RPM in wood-lined churns to extract virgin coconut oil with zero heat generation, preserving natural vitamins and sweet aroma.",
+    image: "/images/sections/modern-chekku.jpg",
   },
   {
     step: 4,
-    title: "Hygienic Bottling & Direct Dispatch",
+    title: "Natural Sedimentation & Hygienic Bottling",
+    subtitle: "Zero Heating & Chemical Bleaching",
     description:
-      "Pure settled oil is bottled in food-grade containers in our hygienic facility and dispatched directly from our farm to your doorstep.",
-    icon: "bottle",
+      "Golden raw oil is rested in food-grade settling tanks under natural sunlight, then bottled and sealed for direct farm dispatch.",
+    image: "/images/sections/pure-pouring.jpg",
   },
 ];
 
 export const categoryLabels: Record<string, string> = {
   all: "All Products",
   "mara-chekku-oils": "Mara Chekku Oils",
-  "farm-produce": "Farm Produce",
+  "coconuts-produce": "Coconuts & Produce",
+  "banana-festive-trees": "Banana & Festive Trees",
 };
 
 export function getWhatsAppUrl(product: string, variant?: string): string {
