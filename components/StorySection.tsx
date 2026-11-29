@@ -1,36 +1,77 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, animate } from "framer-motion";
+
+// ─── Clean Rolling Number Counter ───
+function RollingCounter({
+  target,
+  from = 0,
+  duration = 1.2,
+  prefix = "",
+  suffix = "",
+}: {
+  target: number;
+  from?: number;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const [displayValue, setDisplayValue] = useState(from);
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(from, target, {
+        duration,
+        ease: [0.16, 1, 0.3, 1], // Restrained, smooth ease-out
+        onUpdate: (latest) => {
+          setDisplayValue(Math.round(latest));
+        },
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, from, target, duration]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {displayValue}
+      {suffix}
+    </span>
+  );
+}
 
 export default function StorySection() {
   const stats = [
     {
       num: "01",
-      value: "100%",
+      counter: { target: 100, suffix: "%", from: 0 },
       label: "Pure & Cold-Pressed",
       sub: "கலப்படமற்ற தூய்மை",
       tag: "Zero Adulteration",
     },
     {
       num: "02",
-      value: "0%",
+      counter: { target: 0, suffix: "%", from: 25 },
       label: "Chemicals & Solvents",
       sub: "இரசாயனமற்றது",
       tag: "Zero Preservatives",
     },
     {
       num: "03",
-      value: "Mara Chekku",
+      counter: { prefix: "<", target: 40, suffix: "°C", from: 0 },
       label: "Traditional Wood Press",
       sub: "வாகை மரச்செக்கு",
       tag: "Cold-Pressed <40°C",
     },
     {
       num: "04",
-      value: "Farm Direct",
+      counter: { target: 100, suffix: "%", from: 0 },
       label: "Direct From Farm",
       sub: "நேரடி விவசாய உற்பத்தி",
-      tag: "Zero Middlemen",
+      tag: "Farm Direct",
     },
   ];
 
@@ -86,11 +127,22 @@ export default function StorySection() {
               <span className="inline-block text-xs font-bold text-golden-oil uppercase tracking-widest mb-3">
                 OUR HERITAGE • எங்கள் பாரம்பரியம்
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-forest-green leading-[1.15] mb-5">
-                From Our Groves
-                <br />
-                <span className="text-leaf-green">To Your Home</span>
-              </h2>
+
+              {/* Masked Editorial Heading Reveal */}
+              <div className="overflow-hidden">
+                <motion.h2
+                  initial={{ y: 28, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-forest-green leading-[1.15] mb-5"
+                >
+                  From Our Groves
+                  <br />
+                  <span className="text-leaf-green">To Your Home</span>
+                </motion.h2>
+              </div>
+
               <p className="text-base text-forest-green/75 leading-relaxed mb-8">
                 For generations, the Dhamodharan family has tended coconut palms
                 and banana groves in the fertile soils of Tamil Nadu.
@@ -100,7 +152,7 @@ export default function StorySection() {
               </p>
             </div>
 
-            {/* 4 Refined Editorial Stat Cards (2x2 Grid) */}
+            {/* 4 Refined Editorial Stat Cards (2x2 Grid) with Rolling Counters */}
             <div className="grid grid-cols-2 gap-3.5 mb-8">
               {stats.map((stat, i) => (
                 <div
@@ -115,7 +167,13 @@ export default function StorySection() {
                       <span className="w-1.5 h-1.5 rounded-full bg-leaf-green/30 group-hover:bg-leaf-green transition-colors" />
                     </div>
                     <div className="text-xl sm:text-2xl font-black text-forest-green tracking-tight group-hover:text-leaf-green transition-colors">
-                      {stat.value}
+                      <RollingCounter
+                        target={stat.counter.target}
+                        from={stat.counter.from}
+                        prefix={stat.counter.prefix}
+                        suffix={stat.counter.suffix}
+                        duration={1.2}
+                      />
                     </div>
                     <div className="text-xs font-bold text-forest-green/85 mt-1 leading-snug">
                       {stat.label}
@@ -133,13 +191,15 @@ export default function StorySection() {
               ))}
             </div>
 
+            {/* Primary CTA with Subtle Diagonal Sheen Sweep */}
             <a
               href="#process"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-forest-green text-white font-semibold rounded-full hover:bg-leaf-green transition-all shadow-md group w-fit"
+              className="relative overflow-hidden group inline-flex items-center gap-2 px-6 py-3.5 bg-forest-green text-white font-semibold rounded-full hover:bg-leaf-green transition-all shadow-md hover:shadow-lg w-fit"
             >
-              <span>Explore The Process</span>
+              <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+              <span className="relative z-10">Explore The Process</span>
               <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                className="w-4 h-4 transition-transform group-hover:translate-x-1 relative z-10"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -211,7 +271,7 @@ export default function StorySection() {
                 </div>
               </div>
 
-              {/* Card 3: Bottom-Right Card (Modern Rotary Mara Chekku) - 100% UNCOVERED */}
+              {/* Card 3: Bottom-Right Card (Modern Rotary Mara Chekku) */}
               <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden shadow-md group border border-emerald-950/10 bg-white hover:-translate-y-1 hover:shadow-xl hover:border-[#2D6A4F]/30 transition-all duration-300">
                 <img
                   src="/images/sections/modern-chekku.webp"
@@ -236,7 +296,7 @@ export default function StorySection() {
                 </div>
               </div>
 
-              {/* Card 4: DEDICATED Forest-Green Bento Card (Zero Overlap) */}
+              {/* Card 4: DEDICATED Forest-Green Bento Card */}
               <div className="sm:col-span-2 bg-[#1B4332] text-white p-5 sm:p-6 rounded-2xl border border-golden-oil/35 shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">

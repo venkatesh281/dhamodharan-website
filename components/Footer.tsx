@@ -14,19 +14,25 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#0F291E] text-white overflow-hidden">
+    <footer className="relative bg-[#183628] text-white overflow-hidden">
       {/* ─── Seamless Soft Blend from Contact Section (#FAF8F3) ─── */}
       <div className="absolute top-0 inset-x-0 h-12 sm:h-16 bg-gradient-to-b from-[#FAF8F3] to-transparent pointer-events-none z-10" />
 
-      {/* ─── Farmland Landscape Background (/images/sections/footer.webp) ─── */}
+      {/* ─── Farmland Landscape Background (/images/sections/footer-farm-bg.png) ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
-          src="/images/sections/footer.webp"
+          src="/images/sections/footer-farm-bg.png"
           alt="Dhamodharan Farmland Landscape"
           className="w-full h-full object-cover object-top select-none"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (!target.src.endsWith(".webp")) {
+              target.src = "/images/sections/footer.webp";
+            }
+          }}
         />
-        {/* Subtle Atmospheric Gradient for Perfect Text Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0F291E]/60 via-40% to-[#0F291E]/90 to-85%" />
+        {/* Subtle Atmospheric Gradient blending seamlessly into #183628 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#183628]/60 via-40% to-[#183628]/95 to-85%" />
       </div>
 
       {/* ─── 4 Columns & Copyright Bar ─── */}

@@ -131,11 +131,19 @@ export default function ProcessSection() {
               <span className="w-2 h-2 rounded-full bg-[#2D6A4F]" />
               <span>THE MARA CHEKKU PROCESS</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B4332] leading-[1.15]">
-              From Coconut to
-              <br />
-              <span className="text-[#2D6A4F]">Liquid Gold</span>
-            </h2>
+            <div className="overflow-hidden">
+              <motion.h2
+                initial={{ y: 28, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B4332] leading-[1.15]"
+              >
+                From Coconut to
+                <br />
+                <span className="text-[#2D6A4F]">Liquid Gold</span>
+              </motion.h2>
+            </div>
           </div>
 
           {/* Right Side: English Summary & Pill CTA */}
@@ -145,10 +153,11 @@ export default function ProcessSection() {
             </p>
             <a
               href="#products"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1B4332] hover:bg-[#2D6A4F] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all group"
+              className="relative overflow-hidden group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1B4332] hover:bg-[#2D6A4F] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all"
             >
-              <span>Explore Products</span>
-              <span className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+              <span className="relative z-10">Explore Products</span>
+              <span className="relative z-10 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 ↗
               </span>
             </a>

@@ -17,15 +17,20 @@ export default function Home() {
   const [preSelectedProduct, setPreSelectedProduct] = useState<
     string | undefined
   >(undefined);
+  const [preSelectedVariant, setPreSelectedVariant] = useState<
+    string | undefined
+  >(undefined);
 
-  const handleEnquiryOpen = useCallback((productId?: string) => {
+  const handleEnquiryOpen = useCallback((productId?: string, variant?: string) => {
     setPreSelectedProduct(productId);
+    setPreSelectedVariant(variant);
     setEnquiryOpen(true);
   }, []);
 
   const handleEnquiryClose = useCallback(() => {
     setEnquiryOpen(false);
     setPreSelectedProduct(undefined);
+    setPreSelectedVariant(undefined);
   }, []);
 
   return (
@@ -52,6 +57,7 @@ export default function Home() {
         isOpen={enquiryOpen}
         onClose={handleEnquiryClose}
         preSelectedProduct={preSelectedProduct}
+        preSelectedVariant={preSelectedVariant}
       />
     </main>
   );

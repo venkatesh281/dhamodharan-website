@@ -13,12 +13,14 @@ interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   preSelectedProduct?: string;
+  preSelectedVariant?: string;
 }
 
 export default function EnquiryModal({
   isOpen,
   onClose,
   preSelectedProduct,
+  preSelectedVariant,
 }: EnquiryModalProps) {
   const [selectedProduct, setSelectedProduct] = useState(
     preSelectedProduct || products[0].id
@@ -28,22 +30,24 @@ export default function EnquiryModal({
     products.find((p) => p.id === selectedProduct) || products[0];
 
   const [selectedVariant, setSelectedVariant] = useState(
-    activeProduct.variants[0] || ""
+    preSelectedVariant || activeProduct.variants[0] || ""
   );
   const [orderType, setOrderType] = useState<"retail" | "bulk">("retail");
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
 
-  // Sync pre-selected product
+  // Sync pre-selected product & variant
   useEffect(() => {
     if (preSelectedProduct) {
       setSelectedProduct(preSelectedProduct);
       const match = products.find((p) => p.id === preSelectedProduct);
-      if (match && match.variants.length > 0) {
+      if (preSelectedVariant) {
+        setSelectedVariant(preSelectedVariant);
+      } else if (match && match.variants.length > 0) {
         setSelectedVariant(match.variants[0]);
       }
     }
-  }, [preSelectedProduct]);
+  }, [preSelectedProduct, preSelectedVariant]);
 
   // When selectedProduct changes in dropdown, reset variant
   const handleProductChange = (productId: string) => {

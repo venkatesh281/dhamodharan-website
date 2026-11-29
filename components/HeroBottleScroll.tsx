@@ -12,7 +12,9 @@ interface HeroBottleScrollProps {
 export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [images, setImages] = useState<HTMLImageElement[]>([]);
+
+  // Preloaded frame storage via ref so frames are immediately drawable without waiting for re-renders
+  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const [loadProgress, setLoadProgress] = useState(0);
   const [isFirstFrameLoaded, setIsFirstFrameLoaded] = useState(false);
   const [isAllLoaded, setIsAllLoaded] = useState(false);
@@ -37,10 +39,213 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
     [0, flagship.totalFrames - 1]
   );
 
+  // Draw frame to canvas with High-DPI / Retina clarity, clean desktop scaling & continuous frame fallback
+  const drawFrame = useCallback((index: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // High-DPI / Retina Canvas Resolution calculation
+    const dpr = Math.min(
+      typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
+      2
+    );
+    const rect = canvas.getBoundingClientRect();
+
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const expectedW = Math.round(rect.width * dpr);
+    const expectedH = Math.round(rect.height * dpr);
+
+    // Set internal bitmap buffer dimensions to high-DPI
+    if (canvas.width !== expectedW || canvas.height !== expectedH) {
+      canvas.width = expectedW;
+      canvas.height = expectedH;
+    }
+
+    // Reset transform and scale by DPR so coordinates use exact CSS pixels
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // High quality bicubic image smoothing for native clarity
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    // Clean background fill with exact canvas bounds
+    ctx.fillStyle = "#F5F2EB";
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Normalized scroll progress across the sequence (0.0 to 1.0)
+    const progress = Math.min(
+      Math.max(index / (flagship.totalFrames - 1), 0),
+      1
+    );
+
+    // Target frame index
+    const frameIdx = Math.min(
+      Math.max(Math.round(index), 0),
+      flagship.totalFrames - 1
+    );
+
+    // Pick target image frame with continuous fallback to nearest already-loaded frame
+    let img: HTMLImageElement | null = imagesRef.current[frameIdx] || null;
+
+    if (!img || !img.complete || img.naturalWidth === 0) {
+      // Search outwards (both directions) for the nearest loaded frame
+      for (let offset = 1; offset < flagship.totalFrames; offset++) {
+        const prev = imagesRef.current[frameIdx - offset];
+        if (prev && prev.complete && prev.naturalWidth > 0) {
+          img = prev;
+          break;
+        }
+        const next = imagesRef.current[frameIdx + offset];
+        if (next && next.complete && next.naturalWidth > 0) {
+          img = next;
+          break;
+        }
+      }
+    }
+
+    // If still not available, fall back to high-res start or end image
+    if (!img || !img.complete || img.naturalWidth === 0) {
+      if (progress >= 0.8 && finalLookRef.current && finalLookRef.current.complete) {
+        img = finalLookRef.current;
+      } else if (firstLookRef.current && firstLookRef.current.complete) {
+        img = firstLookRef.current;
+      } else if (finalLookRef.current && finalLookRef.current.complete) {
+        img = finalLookRef.current;
+      } else if (imagesRef.current[0] && imagesRef.current[0]?.complete) {
+        img = imagesRef.current[0];
+      }
+    }
+
+    const imgAspect = 16 / 9;
+    let drawW: number;
+    let drawH: number;
+    let drawX: number;
+    let drawY: number;
+
+    if (rect.width < 1024) {
+      // ── Mobile Stage (< 1024px) ──
+      // Upper portion from y = 64px (below fixed navbar) down to 52% of viewport height
+      const topOffset = 64;
+      const stageH = Math.max(rect.height * 0.52 - topOffset, 200);
+      drawH = stageH;
+      drawW = drawH * imgAspect;
+      drawY = topOffset;
+
+      // Horizontally center on the right-side subject (bottle + coconut at ~54% of frame width)
+      drawX = rect.width * 0.5 - drawW * 0.54;
+    } else {
+      // ── Desktop Stage (>= 1024px) ──
+      // Clean contain scale (~86% of viewport height) anchored to the right side of the screen
+      const targetHeightRatio = 0.86;
+      drawH = rect.height * targetHeightRatio;
+      drawW = drawH * imgAspect;
+      drawY = (rect.height - drawH) / 2 + 24;
+      drawX = rect.width * 0.65 - drawW / 2;
+    }
+
+    // ── Crisp Crossfade Logic to Eliminate Double-Bottle Ghosting ──
+    let showFirstLook = false;
+    let firstLookAlpha = 0;
+    let showFinalLook = false;
+    let finalLookAlpha = 0;
+    let showJpg = true;
+    let jpgAlpha = 1.0;
+
+    if (progress <= 0.04) {
+      showFirstLook = true;
+      if (progress <= 0.01) {
+        firstLookAlpha = 1.0;
+        showJpg = false;
+        jpgAlpha = 0;
+      } else {
+        const t = (progress - 0.01) / 0.03;
+        firstLookAlpha = 1 - t;
+        jpgAlpha = t;
+      }
+    } else if (progress >= 0.95) {
+      showFinalLook = true;
+      if (progress >= 0.985) {
+        // At >= 0.985, ONLY final_look.webp is drawn. Underlying JPG is disabled to eliminate ghosting
+        finalLookAlpha = 1.0;
+        showJpg = false;
+        jpgAlpha = 0;
+      } else {
+        // Crisp, tight crossfade between 0.95 and 0.985
+        const t = (progress - 0.95) / 0.035;
+        finalLookAlpha = t;
+        jpgAlpha = 1 - t;
+      }
+    }
+
+    // Safety: Ensure fallback is always visible if high-res images are not ready
+    const firstLookReady =
+      firstLookRef.current &&
+      firstLookRef.current.complete &&
+      firstLookRef.current.naturalWidth > 0;
+    const finalLookReady =
+      finalLookRef.current &&
+      finalLookRef.current.complete &&
+      finalLookRef.current.naturalWidth > 0;
+
+    if (showFirstLook && !firstLookReady) {
+      showFirstLook = false;
+      showJpg = true;
+      jpgAlpha = 1.0;
+    }
+    if (showFinalLook && !finalLookReady) {
+      showFinalLook = false;
+      showJpg = true;
+      jpgAlpha = 1.0;
+    }
+
+    // 1. Draw base JPG sequence frame
+    if (showJpg && img && img.complete && img.naturalWidth > 0) {
+      if (jpgAlpha < 1.0) {
+        ctx.save();
+        ctx.globalAlpha = jpgAlpha;
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      }
+    }
+
+    // 2. Draw razor-sharp first_look.webp
+    if (showFirstLook && firstLookReady) {
+      const firstLookImg = firstLookRef.current!;
+      if (firstLookAlpha < 1.0) {
+        ctx.save();
+        ctx.globalAlpha = firstLookAlpha;
+        ctx.drawImage(firstLookImg, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(firstLookImg, drawX, drawY, drawW, drawH);
+      }
+    }
+
+    // 3. Draw razor-sharp final_look.webp (single crisp bottle, zero ghosting)
+    if (showFinalLook && finalLookReady) {
+      const finalLookImg = finalLookRef.current!;
+      if (finalLookAlpha < 1.0) {
+        ctx.save();
+        ctx.globalAlpha = finalLookAlpha;
+        ctx.drawImage(finalLookImg, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(finalLookImg, drawX, drawY, drawW, drawH);
+      }
+    }
+  }, []);
+
   // Preload frames and high-res start/end images
   useEffect(() => {
     const total = flagship.totalFrames;
-    const loaded: HTMLImageElement[] = new Array(total);
+    const loadedList: (HTMLImageElement | null)[] = new Array(total).fill(null);
+    imagesRef.current = loadedList;
     let loadedCount = 0;
 
     // 1. Preload high-res first look for crystal clear initial hero
@@ -49,6 +254,7 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
     firstLook.onload = () => {
       firstLookRef.current = firstLook;
       setIsFirstFrameLoaded(true);
+      drawFrame(targetFrameRef.current);
     };
 
     // 2. Preload high-res final look for razor-sharp resting state
@@ -56,16 +262,18 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
     finalLook.src = "/images/final_look.webp";
     finalLook.onload = () => {
       finalLookRef.current = finalLook;
+      drawFrame(targetFrameRef.current);
     };
 
     // 3. Load first frame of the JPG sequence
     const firstImg = new Image();
     firstImg.src = `${flagship.folderPath}/1.jpg`;
     firstImg.onload = () => {
-      loaded[0] = firstImg;
+      loadedList[0] = firstImg;
+      imagesRef.current[0] = firstImg;
       loadedCount++;
       setIsFirstFrameLoaded(true);
-      setImages([...loaded]);
+      drawFrame(targetFrameRef.current);
     };
     firstImg.onerror = () => {
       loadedCount++;
@@ -77,11 +285,11 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
       img.src = `${flagship.folderPath}/${i}.jpg`;
       const idx = i - 1;
       img.onload = () => {
-        loaded[idx] = img;
+        loadedList[idx] = img;
+        imagesRef.current[idx] = img;
         loadedCount++;
         setLoadProgress(Math.round((loadedCount / total) * 100));
         if (loadedCount === total) {
-          setImages([...loaded]);
           setIsAllLoaded(true);
         }
       };
@@ -89,172 +297,11 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
         loadedCount++;
         setLoadProgress(Math.round((loadedCount / total) * 100));
         if (loadedCount === total) {
-          setImages([...loaded]);
           setIsAllLoaded(true);
         }
       };
     }
-  }, []);
-
-  // Draw frame to canvas with High-DPI / Retina resolution, mobile top-stage & crisp crossfades
-  const drawFrame = useCallback(
-    (index: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      // High-DPI / Retina Canvas Resolution calculation
-      const dpr = Math.min(
-        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
-        2
-      );
-      const rect = canvas.getBoundingClientRect();
-
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const expectedW = Math.round(rect.width * dpr);
-      const expectedH = Math.round(rect.height * dpr);
-
-      // Set internal bitmap buffer dimensions to high-DPI
-      if (canvas.width !== expectedW || canvas.height !== expectedH) {
-        canvas.width = expectedW;
-        canvas.height = expectedH;
-      }
-
-      // Reset transform and scale by DPR so coordinates use exact CSS pixels
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // High quality bicubic image smoothing for native clarity
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-
-      // Fill canvas background with warm studio ivory (#F5F2EB)
-      ctx.fillStyle = "#F5F2EB";
-      ctx.fillRect(0, 0, rect.width, rect.height);
-
-      // Pick target image frame with fallback
-      const frameIdx = Math.min(
-        Math.max(Math.round(index), 0),
-        flagship.totalFrames - 1
-      );
-      let img = images[frameIdx];
-      if (!img || !img.complete) {
-        img = images[0] || firstLookRef.current || undefined;
-      }
-
-      // Normalized scroll progress across the sequence (0.0 to 1.0)
-      const progress = Math.min(
-        Math.max(index / (flagship.totalFrames - 1), 0),
-        1
-      );
-
-      const imgAspect = 16 / 9;
-      let drawW: number;
-      let drawH: number;
-      let drawX: number;
-      let drawY: number;
-
-      if (rect.width < 1024) {
-        // ── Mobile Stage (< 1024px) ──
-        // Upper portion from y = 64px (below fixed navbar) down to 52% of viewport height
-        const topOffset = 64;
-        const stageH = Math.max(rect.height * 0.52 - topOffset, 200);
-        drawH = stageH;
-        drawW = drawH * imgAspect;
-        drawY = topOffset;
-
-        // Horizontally center on the right-side subject (bottle + coconut at ~54% of frame width)
-        drawX = rect.width * 0.5 - drawW * 0.54;
-      } else {
-        // ── Desktop Stage (>= 1024px) ──
-        // Adjusted contain fit (~86% of viewport height), shifted right for typography column
-        const targetHeightRatio = 0.86;
-        drawH = rect.height * targetHeightRatio;
-        drawW = drawH * imgAspect;
-        drawX = rect.width * 0.65 - drawW / 2;
-        drawY = (rect.height - drawH) / 2 + 24;
-      }
-
-      // ── Crisp Crossfade Logic to Eliminate Double-Bottle Ghosting ──
-      let showFirstLook = false;
-      let firstLookAlpha = 0;
-      let showFinalLook = false;
-      let finalLookAlpha = 0;
-      let showJpg = true;
-      let jpgAlpha = 1.0;
-
-      if (progress <= 0.04) {
-        showFirstLook = true;
-        if (progress <= 0.01) {
-          firstLookAlpha = 1.0;
-          showJpg = false;
-          jpgAlpha = 0;
-        } else {
-          const t = (progress - 0.01) / 0.03;
-          firstLookAlpha = 1 - t;
-          jpgAlpha = t;
-        }
-      } else if (progress >= 0.95) {
-        showFinalLook = true;
-        if (progress >= 0.985) {
-          // At >= 0.985, ONLY final_look.webp is drawn. Underlying JPG is disabled to eliminate ghosting
-          finalLookAlpha = 1.0;
-          showJpg = false;
-          jpgAlpha = 0;
-        } else {
-          // Crisp, tight crossfade between 0.95 and 0.985
-          const t = (progress - 0.95) / 0.035;
-          finalLookAlpha = t;
-          jpgAlpha = 1 - t;
-        }
-      }
-
-      // 1. Draw base JPG sequence frame
-      if (showJpg && img && img.complete && img.naturalWidth > 0) {
-        if (jpgAlpha < 1.0) {
-          ctx.save();
-          ctx.globalAlpha = jpgAlpha;
-          ctx.drawImage(img, drawX, drawY, drawW, drawH);
-          ctx.restore();
-        } else {
-          ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        }
-      }
-
-      // 2. Draw razor-sharp first_look.webp
-      if (showFirstLook) {
-        const firstLookImg = firstLookRef.current;
-        if (firstLookImg && firstLookImg.complete && firstLookImg.naturalWidth > 0) {
-          if (firstLookAlpha < 1.0) {
-            ctx.save();
-            ctx.globalAlpha = firstLookAlpha;
-            ctx.drawImage(firstLookImg, drawX, drawY, drawW, drawH);
-            ctx.restore();
-          } else {
-            ctx.drawImage(firstLookImg, drawX, drawY, drawW, drawH);
-          }
-        }
-      }
-
-      // 3. Draw razor-sharp final_look.webp (single crisp bottle, zero ghosting)
-      if (showFinalLook) {
-        const finalLookImg = finalLookRef.current;
-        if (finalLookImg && finalLookImg.complete && finalLookImg.naturalWidth > 0) {
-          if (finalLookAlpha < 1.0) {
-            ctx.save();
-            ctx.globalAlpha = finalLookAlpha;
-            ctx.drawImage(finalLookImg, drawX, drawY, drawW, drawH);
-            ctx.restore();
-          } else {
-            ctx.drawImage(finalLookImg, drawX, drawY, drawW, drawH);
-          }
-        }
-      }
-    },
-    [images]
-  );
+  }, [drawFrame]);
 
   // Initial draw when first frame is loaded
   useEffect(() => {
@@ -309,8 +356,8 @@ export default function HeroBottleScroll({ onEnquiryOpen }: HeroBottleScrollProp
   }, [frameIndex, drawFrame]);
 
   return (
-    <div ref={containerRef} className="h-[280vh] relative bg-[#F5F2EB]">
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#F5F2EB]">
+    <div ref={containerRef} className="h-[280vh] relative w-full inset-0 bg-[#F5F2EB]">
+      <div className="sticky top-0 h-[100dvh] w-full inset-0 overflow-x-clip bg-[#F5F2EB]">
         {/* Full-bleed High-DPI HTML5 Canvas for cinematic sequence */}
         <canvas
           ref={canvasRef}
